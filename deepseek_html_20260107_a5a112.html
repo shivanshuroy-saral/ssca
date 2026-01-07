@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Changemaker: Social Impact Simulator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <h1><i class="fas fa-hands-helping"></i> Changemaker: Social Impact Simulator</h1>
+                <p class="subtitle">Observe social issues, make strategic decisions, and create lasting change. Every choice matters.</p>
+                
+                <div class="stats-bar">
+                    <div class="stat-item">
+                        <span class="stat-label">Impact Score</span>
+                        <span class="stat-value positive" id="impactScore">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Resources</span>
+                        <span class="stat-value" id="resources">$50,000</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Community Trust</span>
+                        <span class="stat-value positive" id="communityTrust">50%</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Time Remaining</span>
+                        <span class="stat-value" id="timeRemaining">12 months</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="game-content">
+            <!-- Observation Panel -->
+            <div class="observation-panel">
+                <div class="section-header">
+                    <i class="fas fa-binoculars"></i>
+                    <h2>Community Observations</h2>
+                </div>
+                
+                <p style="color: #64748b; margin-bottom: 25px; line-height: 1.6;">Identify pressing issues in your community. Click on an issue to focus your efforts.</p>
+                
+                <div class="observation-cards" id="observationsContainer">
+                    <!-- Observations will be loaded here -->
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="action-btn secondary" id="scanBtn">
+                        <i class="fas fa-redo"></i> Rescan Community
+                    </button>
+                    <button class="action-btn secondary" id="analyzeBtn">
+                        <i class="fas fa-chart-line"></i> Deep Analysis
+                    </button>
+                </div>
+            </div>
+
+            <!-- Decision Panel -->
+            <div class="decision-panel">
+                <div class="decision-header">
+                    <div>
+                        <h2 style="color: #1e293b; font-size: 1.8rem;">Strategic Decision Making</h2>
+                        <p style="color: #64748b; margin-top: 5px;" id="currentFocus">Select an observation to focus on</p>
+                    </div>
+                    <div class="impact-meter">
+                        <div class="impact-label">Potential Impact</div>
+                        <div class="impact-value" id="potentialImpact">0%</div>
+                    </div>
+                </div>
+
+                <div id="decisionOptions" style="display: none;">
+                    <h3 style="color: #475569; margin-bottom: 20px;">Choose Your Action Strategy</h3>
+                    
+                    <div class="decision-options" id="optionsContainer">
+                        <!-- Decision options will be loaded here -->
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button class="action-btn primary" id="executeBtn" disabled>
+                            <i class="fas fa-play-circle"></i> Execute Decision
+                        </button>
+                        <button class="action-btn secondary" id="consultBtn">
+                            <i class="fas fa-users"></i> Consult Community
+                        </button>
+                    </div>
+                </div>
+
+                <div id="noSelectionMessage" style="text-align: center; padding: 40px;">
+                    <div style="width: 80px; height: 80px; background: #f1f5f9; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; color: #94a3b8; font-size: 2rem;">
+                        <i class="fas fa-hand-pointer"></i>
+                    </div>
+                    <h3 style="color: #475569; margin-bottom: 10px;">Select a Community Issue</h3>
+                    <p style="color: #94a3b8;">Choose an observation from the left panel to start making strategic decisions</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Progress Section -->
+        <div class="progress-section">
+            <div class="progress-container">
+                <div class="progress-header">
+                    <div class="progress-label">Changemaker Journey Progress</div>
+                    <div class="progress-value"><span id="progressPercent">0</span>% Complete</div>
+                </div>
+                
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                
+                <div class="progress-milestones">
+                    <div class="milestone active">Identify Issues</div>
+                    <div class="milestone">Make Decisions</div>
+                    <div class="milestone">Implement Solutions</div>
+                    <div class="milestone">Measure Impact</div>
+                    <div class="milestone">Scale Success</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Panel (Hidden Initially) -->
+        <div class="results-panel" id="resultsPanel">
+            <div class="results-icon">
+                <i class="fas fa-trophy"></i>
+            </div>
+            <h2 class="results-title" id="resultsTitle">Impact Achieved!</h2>
+            <p class="results-message" id="resultsMessage">Your strategic decisions have created positive change in the community.</p>
+            
+            <div class="results-stats">
+                <div class="result-stat">
+                    <div class="result-stat-value" id="finalImpact">0</div>
+                    <div class="result-stat-label">Total Impact Score</div>
+                </div>
+                <div class="result-stat">
+                    <div class="result-stat-value" id="livesTouched">0</div>
+                    <div class="result-stat-label">Lives Touched</div>
+                </div>
+                <div class="result-stat">
+                    <div class="result-stat-value" id="sustainability">0%</div>
+                    <div class="result-stat-label">Sustainability Score</div>
+                </div>
+            </div>
+            
+            <button class="restart-btn" id="restartBtn">
+                <i class="fas fa-sync-alt"></i> Start New Changemaker Journey
+            </button>
+        </div>
+    </div>
+
+    <!-- Load JavaScript files -->
+    <script src="game-data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

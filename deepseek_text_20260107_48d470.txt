@@ -1,0 +1,9 @@
+changemaker-game/
+├── index.html
+├── README.md
+├── style.css
+├── script.js
+├── game-data.js
+└── assets/
+    ├── icons/
+    └── images/
